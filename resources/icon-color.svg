@@ -1,0 +1,17 @@
+<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bulb-grad" x1="14.5" y1="1.5" x2="7.5" y2="8.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9e57ff" />
+      <stop offset="55%" stop-color="#8540f2" />
+      <stop offset="100%" stop-color="#e33b9b" />
+    </linearGradient>
+    <linearGradient id="tube-grad" x1="9.2" y1="7.2" x2="2.2" y2="14.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00c7b1" />
+      <stop offset="55%" stop-color="#149cf0" />
+      <stop offset="100%" stop-color="#296ef7" />
+    </linearGradient>
+  </defs>
+  <path color="#000" d="M0 0h16v16H0z" fill="gray" fill-opacity=".01" />
+  <path d="M13.47.97v.002a1.5 1.5 0 0 0-1.031.453l-2.356 2.356L8.15 1.847a1 1 0 0 0-.004-.004 1 1 0 0 0-.006-.006 1 1 0 0 0-.707-.293 1 1 0 0 0-1 1 1 1 0 0 0 .294.705l-.002.002 5.99 5.99a1 1 0 0 0 .01.01 1 1 0 0 0 .007.006 1 1 0 0 0 .701.288 1 1 0 0 0 1-1 1 1 0 0 0-.287-.702l-.006-.006-1.932-1.93 2.358-2.357c.613-.597.566-1.473.11-2.033A1.476 1.476 0 0 0 13.47.97z" fill="url(#bulb-grad)" />
+  <path d="M7.5 5.986l-5.493 5.5-.008 2.5h.006v.004h2.508l5.492-5.5L10 8.486 7.505 5.99z" fill="url(#tube-grad)" />
+</svg>

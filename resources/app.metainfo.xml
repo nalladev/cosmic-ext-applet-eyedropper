@@ -68,7 +68,7 @@
       <li xml:lang="pl">Zacznij pobierać kolor przy pomocy skrótu klawiaturowego</li>
     </ul>
   </description>
-  <icon type="stock">io.github.nalladev.CosmicExtAppletEyedropper-symbolic</icon>
+  <icon type="stock">io.github.nalladev.CosmicExtAppletEyedropper</icon>
   <url type="homepage">https://github.com/nalladev/cosmic-ext-applet-eyedropper</url>
   <url type="bugtracker">https://github.com/nalladev/cosmic-ext-applet-eyedropper/issues</url>
   <url type="vcs-browser">https://github.com/nalladev/cosmic-ext-applet-eyedropper</url>
