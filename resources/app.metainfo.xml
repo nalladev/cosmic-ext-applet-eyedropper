@@ -118,6 +118,15 @@
   </keywords>
   <content_rating type="oars-1.1" />
 <releases>
+  <release version="0.6.7" date="2026-12-09">
+    <description>
+      <ul>
+        <li>Added Swedish translations.</li>
+        <li>Improved installation by installing the colour app icon alongside the applet.</li>
+      </ul>
+    </description>
+    <url type="details">https://github.com/nalladev/cosmic-ext-applet-eyedropper/releases/tag/v0.6.7</url>
+  </release>
   <release version="0.6.6" date="2026-11-19">
     <description>
       <ul>
