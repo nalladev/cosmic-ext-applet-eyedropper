@@ -1,4 +1,4 @@
-```bash
+bash
 #!/usr/bin/env bash
 # Installs a downloaded release tarball's contents into the current user's
 # local prefix (no root required). Run this from inside the extracted
