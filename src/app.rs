@@ -363,7 +363,11 @@ impl cosmic::Application for AppModel {
         Subscription::batch(subs)
     }
 
-    #[allow(clippy::too_many_lines, clippy::many_single_char_names)]
+    #[allow(
+        clippy::too_many_lines,
+        clippy::many_single_char_names,
+        clippy::float_cmp // Zoom is snapped to integral levels before comparison.
+    )]
     fn update(&mut self, message: Self::Message) -> Task<cosmic::Action<Self::Message>> {
         match message {
             Message::TogglePopup => {
