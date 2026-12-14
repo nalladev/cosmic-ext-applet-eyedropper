@@ -231,6 +231,7 @@ def main() -> None:
             die(
                 f"added an empty release {version} to {METAINFO}.\n"
                 f"Write the release notes in its <description> (replace the empty <li></li>), "
+                f"check that the latest commit passed CI on GitHub (otherwise the release workflow may fail), "
                 f"then run `just release {version}` again."
             )
         if not description_filled(version):
