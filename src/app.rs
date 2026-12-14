@@ -8,9 +8,7 @@ use crate::fl;
 use crate::picker::PickerController;
 use crate::picker::{self, CapturedOutput, Color};
 use crate::widget::keyboard_wrapper::KeyboardWrapper;
-use crate::widget::magnifier::{
-    GRID_SIZE, MAX_ZOOM, MIN_ZOOM, MagnifierProgram, MagnifierState, lens_rgba, mask_for_zoom,
-};
+use crate::widget::magnifier::{GRID_SIZE, MAX_ZOOM, MIN_ZOOM, MagnifierProgram, MagnifierState};
 use cosmic::cctk::sctk::shell::wlr_layer::{Anchor, KeyboardInteractivity, Layer};
 use cosmic::cctk::wayland_client::protocol::wl_output::WlOutput;
 use cosmic::iced::clipboard;
@@ -618,6 +616,7 @@ impl cosmic::Application for AppModel {
                     {
                         let (cx, cy) = hover.pixel_pos;
                         let mut i = 0usize;
+                        let mut samples_changed = false;
                         for dy in -HALF..=HALF {
                             for dx in -HALF..=HALF {
                                 let px = (cx.cast_signed() + dx)
@@ -629,11 +628,17 @@ impl cosmic::Application for AppModel {
                                     .min(capture.height.cast_signed() - 1)
                                     .cast_unsigned();
                                 let (r, g, b) = capture.pixel_at(px, py).unwrap_or((128, 128, 128));
+                                samples_changed |= self.magnifier.buf[i] != r
+                                    || self.magnifier.buf[i + 1] != g
+                                    || self.magnifier.buf[i + 2] != b;
                                 self.magnifier.buf[i] = r;
                                 self.magnifier.buf[i + 1] = g;
                                 self.magnifier.buf[i + 2] = b;
                                 i += 3;
                             }
+                        }
+                        if samples_changed || self.magnifier.lens_handle.is_none() {
+                            self.magnifier.refresh_lens();
                         }
                     }
                 } else {
@@ -729,9 +734,15 @@ impl cosmic::Application for AppModel {
                     // Snap to whole-number cell sizes so the lens texture stays
                     // at exact 1:1 resolution (see MagnifierMask in
                     // widget/magnifier.rs).
-                    self.magnifier.zoom_level = (self.magnifier.zoom_level + d * 0.75)
+                    let zoom_level = (self.magnifier.zoom_level + d * 0.75)
                         .round()
                         .clamp(MIN_ZOOM, MAX_ZOOM);
+                    if zoom_level != self.magnifier.zoom_level {
+                        self.magnifier.zoom_level = zoom_level;
+                        if self.magnifier.lens_handle.is_some() {
+                            self.magnifier.refresh_lens();
+                        }
+                    }
                 }
             }
 
@@ -1146,11 +1157,8 @@ impl AppModel {
         let pixel_size = self.magnifier.zoom_level.round();
         let total = GRID_SIZE as f32 * pixel_size;
 
-        // ── Lens texture: one RGBA quad from the precomputed mask ────
-        let mask = mask_for_zoom(pixel_size);
-        let rgba = lens_rgba(mask, &self.magnifier.buf);
-        let handle =
-            cosmic::iced::widget::image::Handle::from_rgba(mask.resolution, mask.resolution, rgba);
+        // ── Lens texture: reuse the cached RGBA image between updates ──
+        let handle = self.magnifier.lens_handle.as_ref()?.clone();
         let lens = image(handle)
             .width(Length::Fixed(total))
             .height(Length::Fixed(total))

@@ -48,6 +48,8 @@ pub struct MagnifierState {
     pub zoom_level: f32,
     /// Accumulated scroll delta — applied once per frame via `FrameTick`.
     pub pending_zoom_delta: f32,
+    /// Cached lens texture, regenerated only when samples or zoom change.
+    pub lens_handle: Option<cosmic::iced::widget::image::Handle>,
 }
 
 impl MagnifierState {
@@ -58,6 +60,7 @@ impl MagnifierState {
             buf: [0u8; 873],
             zoom_level: MIN_ZOOM,
             pending_zoom_delta: 0.0,
+            lens_handle: None,
         }
     }
 
@@ -65,6 +68,18 @@ impl MagnifierState {
     pub fn reset(&mut self) {
         self.zoom_level = MIN_ZOOM;
         self.pending_zoom_delta = 0.0;
+        self.lens_handle = None;
+    }
+
+    /// Refresh the cached lens texture after its samples or zoom level change.
+    pub fn refresh_lens(&mut self) {
+        let mask = mask_for_zoom(self.zoom_level);
+        let rgba = lens_rgba(mask, &self.buf);
+        self.lens_handle = Some(cosmic::iced::widget::image::Handle::from_rgba(
+            mask.resolution,
+            mask.resolution,
+            rgba,
+        ));
     }
 }
 
