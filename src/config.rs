@@ -16,9 +16,6 @@ pub enum ColorFormat {
 #[derive(Debug, Default, Clone, CosmicConfigEntry, Eq, PartialEq, Serialize, Deserialize)]
 #[version = 1]
 pub struct Config {
-    #[serde(default)]
-    pub restore_token: Option<String>,
-
     /// Automatically copy the picked colour to the clipboard.
     #[serde(default)]
     pub copy_on_select: bool,
