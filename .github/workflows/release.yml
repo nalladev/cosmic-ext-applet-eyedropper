@@ -203,9 +203,7 @@ jobs:
 
           git remote add fork https://x-access-token:${GH_TOKEN}@github.com/nalladev/cosmic-flatpak.git
           git fetch origin master
-          git fetch fork \
-            refs/heads/master:refs/remotes/fork/master \
-            refs/heads/add-cosmic-ext-applet-eyedropper:refs/remotes/fork/add-cosmic-ext-applet-eyedropper
+          git fetch fork refs/heads/master:refs/remotes/fork/master
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -229,7 +227,7 @@ jobs:
           git add "$APP_DIR/io.github.nalladev.CosmicExtAppletEyedropper.json" "$APP_DIR/cargo-sources.json"
 
           if ! git diff --cached --quiet; then
-            git commit -m "Update Eyedropper Flatpak to ${{ github.ref_name }}"
+            git commit -m "Update cosmic-ext-applet-eyedropper"
           else
             echo "Flatpak files already match release ${{ github.ref_name }}."
           fi
