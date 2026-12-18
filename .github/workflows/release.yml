@@ -55,7 +55,7 @@ jobs:
           ARCH=`uname -m`
 
           mkdir ./$NAME
-          cp ./target/release/$NAME ./resources/*.desktop ./resources/*.metainfo.xml ./resources/*.svg ./resources/install.sh  ./$NAME/
+          cp ./target/release/$NAME ./resources/*.desktop ./resources/*.metainfo.xml ./resources/*.svg ./resources/install.sh ./$NAME/
           strip -s ./$NAME/$NAME
           tar -czvf $NAME-$ARCH.tar.gz $NAME
 
@@ -210,28 +210,33 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Sync only the fork's master and the existing Eyedropper feature branch.
+          # First, sync the fork's master with upstream master.
           git switch --force-create master fork/master
           git merge --no-edit origin/master
           git push fork master
 
+          # Start the feature branch from the updated master every time.
+          # This prevents old release commits and merge commits from accumulating.
           BRANCH="add-cosmic-ext-applet-eyedropper"
-          git switch --force-create "$BRANCH" "fork/$BRANCH"
-          git merge --no-edit master
+          git switch --force-create "$BRANCH" master
 
           APP_DIR="app/io.github.nalladev.CosmicExtAppletEyedropper"
+
           cp "../eyedropper/io.github.nalladev.CosmicExtAppletEyedropper.json" \
             "$APP_DIR/io.github.nalladev.CosmicExtAppletEyedropper.json"
           cp ../eyedropper/cargo-sources.json "$APP_DIR/cargo-sources.json"
 
           git add "$APP_DIR/io.github.nalladev.CosmicExtAppletEyedropper.json" "$APP_DIR/cargo-sources.json"
+
           if ! git diff --cached --quiet; then
             git commit -m "Update Eyedropper Flatpak to ${{ github.ref_name }}"
           else
             echo "Flatpak files already match release ${{ github.ref_name }}."
           fi
 
-          git push fork "$BRANCH"
+          # The branch is intentionally rebuilt from master, so force-push it.
+          # The existing PR will automatically use the updated branch.
+          git push --force fork "$BRANCH"
 
           PR_BODY="$(cat <<EOF
           Updates the Eyedropper Flatpak manifest and generated Cargo sources for release ${{ github.ref_name }}.
