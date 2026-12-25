@@ -1,6 +1,6 @@
 # Eyedropper
 
-An eyedropper applet for the [COSMIC](https://system76.com/cosmic) desktop. Pick any colour from your screen and copy it as hex, RGB, or HSL.
+An eyedropper applet for the [COSMIC™](https://system76.com/cosmic) desktop environment. Pick any colour from your screen and copy it as hex, RGB, or HSL.
 
 ![Magnifier in the colour-picking state](/resources/screenshot-1.png)
 
