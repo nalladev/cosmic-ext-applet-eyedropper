@@ -1,0 +1,14 @@
+app-title = Pipette
+about = À propos
+view = Affichage
+welcome = Bienvenue dans COSMIC! ✨
+page-id = Page { $num }
+git-description = Commit Git {$hash} du {$date}
+hex = HEX
+rgb = RVB
+hsl = TSL
+select-colour = Sélectionner une couleur
+no-color-selected = Aucune couleur sélectionnée
+copied = Copié
+copy-on-select = Copier lors de la sélection
+default-color-format = Format de couleur par défaut

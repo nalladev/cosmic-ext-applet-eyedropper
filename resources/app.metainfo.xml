@@ -8,6 +8,7 @@
   <name xml:lang="cs">Kapátko</name>
   <name xml:lang="sv">Droppflaska</name>
   <name xml:lang="pl">Zakraplacz</name>
+  <name xml:lang="fr">Pipette</name>
   
   <!-- deprecated --> <developer_name>Joel</developer_name>
   <developer id="io.github.nalladev">
@@ -19,6 +20,7 @@
   <summary xml:lang="cs">Applet kapátka pro prostředí COSMIC. Vybírejte barvy přímo z obrazovky</summary>
   <summary xml:lang="sv">Pipettapplet för COSMIC. Välj färger direkt från skärmen.</summary>
   <summary xml:lang="pl">Aplet Eyedropper dla środowiska COSMIC. Pobieraj kolory z ekranu</summary>
+  <summary xml:lang="fr">Applet pipette pour COSMIC. Prélevez des couleurs à l’écran</summary>
   
   <description>
     <p>
@@ -67,6 +69,18 @@
       <li xml:lang="pl">Historia pobranych kolorów w wyskakującym oknie w panelu</li>
       <li xml:lang="pl">Zacznij pobierać kolor przy pomocy skrótu klawiaturowego</li>
     </ul>
+    <p xml:lang="fr">
+      Prélevez des couleurs n’importe où sur votre écran grâce à l’applet Pipette pour COSMIC.
+      Cliquez sur l’icône de la pipette dans le panneau, puis sur n’importe quel pixel
+      pour en récupérer la couleur.
+    </p>
+    <ul>
+      <li xml:lang="fr">Loupe avec un zoom de 8× à 24× qui suit le curseur pour un prélèvement au pixel près</li>
+      <li xml:lang="fr">Copie des couleurs aux formats HEX, RVB ou TSL</li>
+      <li xml:lang="fr">Copie automatique facultative dans le presse-papiers lors de la sélection</li>
+      <li xml:lang="fr">Historique des couleurs dans le menu contextuel du panneau</li>
+      <li xml:lang="fr">Activation de la pipette en une seule étape à l’aide d’un raccourci clavier</li>
+    </ul>
   </description>
   <icon type="stock">io.github.nalladev.CosmicExtAppletEyedropper</icon>
   <url type="homepage">https://github.com/nalladev/cosmic-ext-applet-eyedropper</url>
@@ -78,6 +92,7 @@
       <caption xml:lang="cs">Lupa kapátka v režimu výběru barvy</caption>
       <caption xml:lang="sv">Förstoringsglas för färghämtning i läge för färgval</caption>
       <caption xml:lang="pl">Lupa podczas pobierania koloru</caption>
+      <caption xml:lang="fr">Loupe en mode de prélèvement de couleur</caption>
       <image>https://raw.githubusercontent.com/nalladev/cosmic-ext-applet-eyedropper/main/resources/screenshot-1.png</image>
     </screenshot>
     <screenshot>
@@ -85,6 +100,7 @@
       <caption xml:lang="cs">Nabídka appletu otevřená z panelu</caption>
       <caption xml:lang="sv">Appletmeny öppnad från panelen</caption>
       <caption xml:lang="pl">Otwarte menu apletu otwarte z panelu</caption>
+      <caption xml:lang="fr">Menu de l’applet ouvert depuis le panneau</caption>
       <image>https://raw.githubusercontent.com/nalladev/cosmic-ext-applet-eyedropper/main/resources/screenshot-2.png</image>
     </screenshot>
   </screenshots>
@@ -115,6 +131,8 @@
     <keyword xml:lang="sv">urval barev</keyword>
     <keyword xml:lang="pl">Pipeta</keyword>
     <keyword xml:lang="pl">Wybór kolorów</keyword>
+    <keyword xml:lang="fr">pipette</keyword>
+    <keyword xml:lang="fr">sélecteur de couleurs</keyword>
   </keywords>
   <content_rating type="oars-1.1" />
 <releases>
